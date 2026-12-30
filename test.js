@@ -24,29 +24,27 @@ function assert(label, actual, expected, tolerance = 1000) {
 }
 
 // === Test 1: Gaji 10jt, K/0 ===
-console.log('\n--- Test 1: Gaji 10jt, K/0 (Kategori B) ---');
+// K/0 = Kategori A (PP 58/2023 Pasal 2 ayat 3: PTKP 58.5jt)
+console.log('\n--- Test 1: Gaji 10jt, K/0 (Kategori A) ---');
 {
   const r = simulasiTHP({ gajiBruto: 10_000_000, ptkpStatus: 'K/0', jkkGroup: 0 });
 
-  // BPJS employee: Kes 1% (100K) + JHT 2% (200K) + JP 1% (100.4K)
   assert('BPJS Kes karyawan', r.bpjs.employee.kes, 100_000);
   assert('JHT karyawan', r.bpjs.employee.jht, 200_000);
-  // 10M < JP cap 10,042,300, so no cap: 10M * 1% = 100K
   assert('JP karyawan', r.bpjs.employee.jp, 100_000, 1);
 
-  // Bruto TER = 10jt + JKK(0.24%=24K) + JKM(0.3%=30K) + BPJSKes employer(4%=400K) = 10,454,000
+  // Bruto TER = 10jt + JKK(24K) + JKM(30K) + BPJSKes employer(400K) = 10,454,000
   assert('Bruto TER', r.brutoTER, 10_454_000, 1000);
 
-  // K/0 = Kategori B. Bruto 10,454,000 -> between 9,200,001-10,750,000 -> TER 1.5%
-  assert('TER rate', r.terRate * 10000, 150, 0); // 1.50% = 150 basis points
+  // K/0 = Kategori A. Bruto 10,454,000 -> terA: 10,350,001-10,700,000 -> TER 2.50%
+  assert('TER rate', r.terRate * 10000, 250, 0);
 
-  // PPh monthly = 10,454,000 * 1.5% = 156,810
-  assert('PPh 21 bulanan', r.pph21Monthly, 156_810, 1);
+  // PPh monthly = 10,454,000 * 2.5% = 261,350
+  assert('PPh 21 bulanan', r.pph21Monthly, 261_350, 1);
 
-  // THP = 10,000,000 - 156,810 - 100,000 - 200,000 - 100,423 = 9,442,767
-  assert('Take-Home Pay', r.takeHomePay, 9_442_767, 2000);
+  // THP = 10,000,000 - 261,350 - 400,000 = 9,338,650
+  assert('Take-Home Pay', r.takeHomePay, 9_338_650, 1);
 
-  // PTKP K/0 = 58,500,000
   assert('PTKP', r.ptkpAmount, 58_500_000, 0);
 
   console.log(`  PKP: ${r.pkp.toLocaleString('id-ID')}, PPh setahun: ${r.pph21Setahun.toLocaleString('id-ID')}`);
@@ -100,13 +98,38 @@ console.log('\n--- Test 5: Gross-Up (target THP 8jt, K/0) ---');
   const r = grossUp(8_000_000, 'K/0', 0);
   // Gross-up should find a bruto that yields ~8M THP
   const diff = Math.abs(r.thpRataPerBulan - 8_000_000);
-  assert('Gross-up THP accuracy', diff, 0, 5000);
+  assert('Gross-up THP accuracy', diff, 0, 100);
   console.log(`  Gross needed: ${r.grossNeeded.toLocaleString('id-ID')}`);
   console.log(`  Actual THP: ${r.thpRataPerBulan.toLocaleString('id-ID')}`);
 }
 
-// === Test 6: Config sanity ===
-console.log('\n--- Test 6: Config sanity checks ---');
+// === Test 6: TER Kategori mapping (PP 58/2023 Pasal 2 ayat 3) ===
+console.log('\n--- Test 6: TER Kategori mapping ---');
+{
+  const K = TAX_CONFIG.terKategori;
+  assert('TK/0 -> A', K['TK/0'] === 'A' ? 1 : 0, 1, 0);
+  assert('TK/1 -> A', K['TK/1'] === 'A' ? 1 : 0, 1, 0);
+  assert('K/0  -> A', K['K/0'] === 'A' ? 1 : 0, 1, 0);
+  assert('TK/2 -> B', K['TK/2'] === 'B' ? 1 : 0, 1, 0);
+  assert('TK/3 -> B', K['TK/3'] === 'B' ? 1 : 0, 1, 0);
+  assert('K/1  -> B', K['K/1'] === 'B' ? 1 : 0, 1, 0);
+  assert('K/2  -> B', K['K/2'] === 'B' ? 1 : 0, 1, 0);
+  assert('K/3  -> C', K['K/3'] === 'C' ? 1 : 0, 1, 0);
+}
+
+// === Test 7: K/2 uses Kategori B (not C) ===
+console.log('\n--- Test 7: Gaji 15jt, K/2 (Kategori B) ---');
+{
+  const r = simulasiTHP({ gajiBruto: 15_000_000, ptkpStatus: 'K/2', jkkGroup: 0 });
+  // K/2 = Kategori B. brutoTER = 15jt + JKK(36K) + JKM(45K) + BPJSKes(480K capped 12M) = 15,561,000
+  // terB: 15,100,001-16,950,000 -> TER 6.00%
+  assert('K/2 TER rate (Kategori B)', r.terRate * 10000, 600, 0);
+  assert('K/2 PPh monthly', r.pph21Monthly, Math.round(15_561_000 * 0.06), 1);
+  assert('K/2 PTKP', r.ptkpAmount, 67_500_000, 0);
+}
+
+// === Test 8: Config sanity ===
+console.log('\n--- Test 8: Config sanity checks ---');
 {
   assert('PTKP TK/0', TAX_CONFIG.ptkp['TK/0'], 54_000_000, 0);
   assert('PTKP K/3', TAX_CONFIG.ptkp['K/3'], 72_000_000, 0);

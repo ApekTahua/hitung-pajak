@@ -71,10 +71,11 @@ export const TAX_CONFIG = {
   // Kategori A: TK/0, TK/1
   // Kategori B: TK/2, TK/3, K/0, K/1
   // Kategori C: K/2, K/3
+  // PP 58/2023 Pasal 2 ayat (3): grouped by PTKP amount
   terKategori: {
-    'TK/0': 'A', 'TK/1': 'A',
-    'TK/2': 'B', 'TK/3': 'B', 'K/0': 'B', 'K/1': 'B',
-    'K/2': 'C', 'K/3': 'C',
+    'TK/0': 'A', 'TK/1': 'A', 'K/0': 'A',
+    'TK/2': 'B', 'TK/3': 'B', 'K/1': 'B', 'K/2': 'B',
+    'K/3': 'C',
   },
 
   // Format: [batasAtas, terPersen]. Baris terakhir = Infinity.

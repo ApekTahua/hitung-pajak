@@ -101,7 +101,7 @@ export function grossUp(desiredNet, ptkpStatus, jkkGroup = 0) {
   for (let i = 0; i < 50; i++) {
     const mid = Math.round((lo + hi) / 2);
     const net = simulasiTHP({ gajiBruto: mid, ptkpStatus, jkkGroup }).thpRataPerBulan;
-    if (Math.abs(net - desiredNet) < 1000) return { grossNeeded: mid, ...simulasiTHP({ gajiBruto: mid, ptkpStatus, jkkGroup }) };
+    if (Math.abs(net - desiredNet) < 100) return { grossNeeded: mid, ...simulasiTHP({ gajiBruto: mid, ptkpStatus, jkkGroup }) };
     if (net < desiredNet) lo = mid; else hi = mid;
   }
   const final = Math.round((lo + hi) / 2);
