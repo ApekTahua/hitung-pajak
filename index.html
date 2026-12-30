@@ -5,15 +5,20 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>HitungPajak — Kalkulator Pajak & Gaji Indonesia 2026 | Gratis, Tanpa Login</title>
   <meta name="description" content="Kalkulator pajak dan gaji Indonesia: simulasi take-home pay, PPh 21 TER, BPJS, gross-up, PPh UMKM. 100% gratis, instan, tanpa login. Data tidak dikirim ke server.">
-  <meta name="robots" content="index, follow">
-  <link rel="canonical" href="https://hitung-pajak.vercel.app/">
+  <!-- Beta: noindex sampai verifikasi regulasi selesai (baris 8) -->
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="canonical" href="https://pajak.apektahua.site/">
+  <meta property="og:title" content="HitungPajak — Kalkulator Pajak & Gaji Indonesia 2026">
+  <meta property="og:description" content="Kalkulator pajak dan gaji Indonesia: simulasi take-home pay, PPh 21 TER, BPJS, gross-up. 100% gratis, tanpa login.">
+  <meta property="og:url" content="https://pajak.apektahua.site/">
+  <meta property="og:type" content="website">
   <link rel="stylesheet" href="style.css">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "WebSite",
     "name": "HitungPajak",
-    "url": "https://hitung-pajak.vercel.app",
+    "url": "https://pajak.apektahua.site",
     "description": "Kalkulator pajak dan gaji Indonesia: PPh 21, BPJS, gross-up, UMKM. Gratis dan tanpa login."
   }
   </script>
@@ -25,6 +30,8 @@
       <button class="theme-btn" id="themeToggle" aria-label="Ganti tema">Tema</button>
     </header>
 
+    <div class="beta-banner">Beta — estimasi simulasi; tabel TER &amp; batas upah JP/BPJS sedang menunggu verifikasi final regulasi 2026.</div>
+
     <div class="hero">
       <h1>Kalkulator Pajak &amp; Gaji <span>Indonesia</span></h1>
       <p>Gratis, instan, tanpa login. Data tidak dikirim ke server mana pun.</p>
@@ -32,7 +39,7 @@
 
     <div class="tool-cards">
       <a href="simulasi-thp" class="tool-card">
-        <span class="badge badge-live">Live</span>
+        <span class="badge badge-live">Beta</span>
         <h3>Simulasi Take-Home Pay</h3>
         <p>Hitung gaji bersih setelah PPh 21 TER, BPJS Kesehatan & Ketenagakerjaan. Termasuk gross-up dan simulasi THR/bonus.</p>
       </a>

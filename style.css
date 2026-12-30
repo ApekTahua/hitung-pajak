@@ -314,6 +314,24 @@ footer a { color: var(--accent); text-decoration: none; }
 .badge-live { background: var(--green-soft); color: var(--green); }
 .badge-soon { background: var(--accent-soft); color: var(--accent); }
 
+.beta-banner {
+  background: #fef3c7;
+  color: #92400e;
+  border: 1px solid #fbbf24;
+  border-radius: 8px;
+  padding: 8px 14px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  margin-bottom: 16px;
+  text-align: center;
+}
+
+.dark .beta-banner {
+  background: #422006;
+  color: #fbbf24;
+  border-color: #92400e;
+}
+
 @media (min-width: 768px) {
   .container { padding: 40px 24px 80px; }
   .hero h1 { font-size: 2.5rem; }

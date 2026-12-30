@@ -68,9 +68,9 @@ export const TAX_CONFIG = {
   // Dasar: PP 58/2023, PMK 168/2023 Lampiran
   // [!] PERLU VERIFIKASI: bandingkan dengan lampiran resmi PP 58/2023 di JDIH
   //
-  // Kategori A: TK/0, TK/1
-  // Kategori B: TK/2, TK/3, K/0, K/1
-  // Kategori C: K/2, K/3
+  // Kategori A (PTKP 54jt-58.5jt): TK/0, TK/1, K/0
+  // Kategori B (PTKP 63jt-67.5jt): TK/2, TK/3, K/1, K/2
+  // Kategori C (PTKP 72jt): K/3
   // PP 58/2023 Pasal 2 ayat (3): grouped by PTKP amount
   terKategori: {
     'TK/0': 'A', 'TK/1': 'A', 'K/0': 'A',

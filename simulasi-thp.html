@@ -5,8 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Simulasi Take-Home Pay 2026 | Kalkulator Gaji Bersih Indonesia</title>
   <meta name="description" content="Hitung gaji bersih (take-home pay) setelah PPh 21 TER, BPJS Kesehatan & Ketenagakerjaan. Gratis, instan, tanpa login. Data tidak dikirim ke server.">
-  <meta name="robots" content="index, follow">
-  <link rel="canonical" href="https://hitung-pajak.vercel.app/simulasi-thp">
+  <!-- Beta: noindex sampai verifikasi regulasi selesai (baris 8) -->
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="canonical" href="https://pajak.apektahua.site/simulasi-thp">
+  <meta property="og:title" content="Simulasi Take-Home Pay 2026 | HitungPajak">
+  <meta property="og:description" content="Hitung gaji bersih setelah PPh 21 TER, BPJS Kesehatan & Ketenagakerjaan. Gratis, tanpa login.">
+  <meta property="og:url" content="https://pajak.apektahua.site/simulasi-thp">
+  <meta property="og:type" content="website">
   <link rel="stylesheet" href="style.css">
   <script type="application/ld+json">
   {
@@ -27,6 +32,8 @@
       <button class="theme-btn" id="themeToggle" aria-label="Ganti tema">Tema</button>
     </header>
 
+    <div class="beta-banner">Beta — estimasi simulasi; tabel TER &amp; batas upah JP/BPJS sedang menunggu verifikasi final regulasi 2026.</div>
+
     <h2 style="font-size:1.15rem;margin-bottom:4px">Simulasi Take-Home Pay</h2>
     <p style="font-size:0.85rem;color:var(--muted);margin-bottom:20px">PPh 21 TER + BPJS Kesehatan & Ketenagakerjaan</p>
 
@@ -35,7 +42,7 @@
       <input type="radio" name="mode" id="modeNet" value="net" checked>
       <label for="modeNet">Bruto &rarr; Bersih</label>
       <input type="radio" name="mode" id="modeGross" value="grossup">
-      <label for="modeGross">Hitung Gaji</label>
+      <label for="modeGross">Target THP &rarr; Gaji</label>
     </div>
     <select id="mode" style="display:none"></select>
 
