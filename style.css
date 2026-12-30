@@ -644,7 +644,17 @@ h3 { font-size: 1.0625rem; font-weight: 600; letter-spacing: -0.01em; }
   align-items: center;
   gap: var(--space-2);
   white-space: nowrap;
+  text-decoration: none;
+  transition: color var(--dur-fast);
 }
+a.trust-strip__item::after {
+  content: '↗';
+  font-size: 0.5rem;
+  opacity: 0;
+  transition: opacity var(--dur-fast);
+}
+a.trust-strip__item:hover { color: var(--accent); }
+a.trust-strip__item:hover::after { opacity: 1; }
 
 /* === Landing: Tool Grid === */
 .section-label {
@@ -1416,15 +1426,18 @@ details.explainer .explainer__body {
 .footer__col ul { list-style: none; display: flex; flex-direction: column; gap: var(--space-1); }
 
 .footer__col a {
-  display: block;
   font-size: 0.8125rem;
   color: var(--text-secondary);
   text-decoration: none;
-  padding: var(--space-1) 0;
   transition: color var(--dur-fast) ease;
 }
-
+.footer__col > a {
+  display: block;
+  padding: var(--space-1) 0;
+}
+.footer__col li a { text-decoration: underline; text-decoration-color: var(--border); text-underline-offset: 2px; }
 .footer__col a:hover { color: var(--accent); }
+.footer__col li a:hover { text-decoration-color: var(--accent); }
 
 .footer__disclaimer { margin-top: var(--space-3); font-size: 0.75rem; color: var(--text-muted); font-style: italic; }
 .footer__verify { margin-top: var(--space-3); font-size: 0.6875rem; font-family: var(--font-mono); color: var(--text-muted); }
