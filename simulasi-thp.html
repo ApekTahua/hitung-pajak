@@ -35,7 +35,7 @@
       <input type="radio" name="mode" id="modeNet" value="net" checked>
       <label for="modeNet">Bruto &rarr; Bersih</label>
       <input type="radio" name="mode" id="modeGross" value="grossup">
-      <label for="modeGross">Gross-Up</label>
+      <label for="modeGross">Hitung Gaji</label>
     </div>
     <select id="mode" style="display:none"></select>
 
@@ -107,17 +107,33 @@
     function renderResults(r, mode) {
       const el = $('results');
       const isGross = mode === 'grossup';
-      const heroAmount = isGross ? r.thpRataPerBulan : r.takeHomePay;
-      const heroLabel = isGross ? 'THP Rata-Rata /bulan (setelah true-up)' : 'Take-Home Pay Bulanan';
-      const heroSub = isGross
-        ? `Gaji bruto: Rp ${fmt(r.grossNeeded)} &middot; TER ${(r.terRate * 100).toFixed(2)}%`
-        : `TER ${(r.terRate * 100).toFixed(2)}% &middot; PPh 21: Rp ${fmt(r.pph21Monthly)}/bln`;
-      el.innerHTML = `
+      let heroHTML;
+      if (isGross) {
+        const thpJanNov = r.grossNeeded - r.pph21RegularPerBulan - r.totalEmployeeBPJS;
+        const thpDes = r.grossNeeded - r.pph21Desember - r.totalEmployeeBPJS;
+        heroHTML = `
         <div class="result-card">
-          <h2>${heroLabel}</h2>
-          <div class="thp-big">Rp ${fmt(heroAmount)}</div>
-          <div class="thp-sub">${heroSub}</div>
+          <h2>Gaji Bruto Kontrak yang Dibutuhkan</h2>
+          <div class="thp-big">Rp ${fmt(r.grossNeeded)}</div>
+          <div class="thp-sub">TER ${(r.terRate * 100).toFixed(2)}% &middot; PPh 21: Rp ${fmt(r.pph21Monthly)}/bln</div>
         </div>
+        <div class="result-card">
+          <h3>Kas Aktual per Bulan</h3>
+          <table>
+            <tr><td>THP Jan-Nov</td><td class="num">Rp ${fmt(thpJanNov)}</td></tr>
+            <tr><td>THP Desember (true-up)</td><td class="num">Rp ${fmt(thpDes)}</td></tr>
+            <tr class="total"><td>THP rata-rata /bulan</td><td class="num">Rp ${fmt(r.thpRataPerBulan)}</td></tr>
+          </table>
+        </div>`;
+      } else {
+        heroHTML = `
+        <div class="result-card">
+          <h2>Take-Home Pay Bulanan</h2>
+          <div class="thp-big">Rp ${fmt(r.takeHomePay)}</div>
+          <div class="thp-sub">TER ${(r.terRate * 100).toFixed(2)}% &middot; PPh 21: Rp ${fmt(r.pph21Monthly)}/bln</div>
+        </div>`;
+      }
+      el.innerHTML = `${heroHTML}
         <div class="result-card">
           <h3>Potongan Karyawan /bulan</h3>
           <table>
@@ -176,7 +192,7 @@
 
       if (mode === 'grossup') {
         const r = grossUp(gaji, ptkp, jkkGroup);
-        $('grossupNote').textContent = `Untuk THP bersih Rp ${fmt(gaji)}/bln, gaji bruto: Rp ${fmt(r.grossNeeded)}`;
+        $('grossupNote').textContent = `Target THP: Rp ${fmt(gaji)}/bln \u2192 butuh gaji bruto Rp ${fmt(r.grossNeeded)}/bln`;
         $('grossupNote').classList.add('visible');
         renderResults(r, 'grossup');
       } else {
@@ -191,7 +207,7 @@
     document.querySelectorAll('input[name="mode"]').forEach(r => {
       r.addEventListener('change', () => {
         $('gajiLabel').textContent = r.value === 'grossup'
-          ? 'Target THP Bersih Bulanan (Rp)' : 'Gaji Bruto Bulanan (Rp)';
+          ? 'Target THP Bersih /bulan (Rp)' : 'Gaji Bruto Bulanan (Rp)';
         calculate();
       });
     });
