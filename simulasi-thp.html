@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Simulasi Take-Home Pay 2026 | Kalkulator Gaji Bersih Indonesia</title>
   <meta name="description" content="Hitung gaji bersih (take-home pay) setelah PPh 21 TER, BPJS Kesehatan & Ketenagakerjaan. Gratis, instan, tanpa login. Data tidak dikirim ke server.">
-  <!-- Beta: noindex sampai verifikasi regulasi selesai (baris 8) -->
   <meta name="robots" content="noindex, nofollow">
   <link rel="canonical" href="https://pajak.apektahua.site/simulasi-thp">
   <meta property="og:title" content="Simulasi Take-Home Pay 2026 | HitungPajak">
@@ -36,6 +35,23 @@
   </script>
 </head>
 <body>
+  <!-- Atmospheric Background -->
+  <div class="atmosphere" aria-hidden="true">
+    <div class="atmosphere__dots"></div>
+    <div class="atmosphere__aurora"></div>
+    <div class="atmosphere__grain"></div>
+  </div>
+
+  <!-- SVG Filters -->
+  <svg class="sr-only" aria-hidden="true">
+    <defs>
+      <filter id="grain">
+        <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" stitchTiles="stitch"/>
+        <feColorMatrix type="saturate" values="0"/>
+      </filter>
+    </defs>
+  </svg>
+
   <!-- Top Bar -->
   <nav class="topbar">
     <div class="topbar__inner">
@@ -115,7 +131,8 @@
           <!-- Salary Input -->
           <div class="field">
             <label class="field__label" for="gaji" id="gajiLabel">Gaji Bruto Bulanan (Rp)</label>
-            <input type="text" id="gaji" class="field__input" placeholder="10.000.000" inputmode="numeric" autocomplete="off">
+            <input type="text" id="gaji" class="field__input" value="10.000.000" data-raw="10000000" inputmode="numeric" autocomplete="off">
+            <input type="range" class="salary-slider" id="gajiSlider" min="1000000" max="100000000" step="500000" value="10000000">
           </div>
 
           <!-- Presets -->
@@ -127,11 +144,11 @@
             <button class="preset-chip" data-value="40000000">Rp 40 jt</button>
           </div>
 
-          <!-- PTKP & JKK -->
+          <!-- PTKP — Custom Dropdown -->
           <div class="field-row">
             <div class="field">
-              <label class="field__label" for="ptkp">Status PTKP</label>
-              <select id="ptkp" class="field__input">
+              <label class="field__label">Status PTKP</label>
+              <select id="ptkp" class="sr-only" aria-hidden="true" tabindex="-1">
                 <option value="TK/0">TK/0 — Lajang</option>
                 <option value="TK/1">TK/1 — Lajang + 1</option>
                 <option value="TK/2">TK/2 — Lajang + 2</option>
@@ -141,28 +158,54 @@
                 <option value="K/2">K/2 — Menikah + 2</option>
                 <option value="K/3">K/3 — Menikah + 3</option>
               </select>
+              <div class="custom-select" id="ptkpCustom">
+                <button type="button" class="custom-select__trigger" id="ptkpTrigger">K/0 — Menikah</button>
+                <div class="custom-select__panel" id="ptkpPanel">
+                  <div class="custom-select__option" data-value="TK/0">TK/0 — Lajang</div>
+                  <div class="custom-select__option" data-value="TK/1">TK/1 — Lajang + 1</div>
+                  <div class="custom-select__option" data-value="TK/2">TK/2 — Lajang + 2</div>
+                  <div class="custom-select__option" data-value="TK/3">TK/3 — Lajang + 3</div>
+                  <div class="custom-select__option" data-value="K/0" aria-selected="true">K/0 — Menikah</div>
+                  <div class="custom-select__option" data-value="K/1">K/1 — Menikah + 1</div>
+                  <div class="custom-select__option" data-value="K/2">K/2 — Menikah + 2</div>
+                  <div class="custom-select__option" data-value="K/3">K/3 — Menikah + 3</div>
+                </div>
+              </div>
             </div>
+
+            <!-- JKK — Custom Dropdown -->
             <div class="field">
-              <label class="field__label" for="jkk">Risiko Kerja (JKK)</label>
-              <select id="jkk" class="field__input">
-                <option value="0">I — Sangat Rendah</option>
+              <label class="field__label">Risiko Kerja (JKK)</label>
+              <select id="jkk" class="sr-only" aria-hidden="true" tabindex="-1">
+                <option value="0" selected>I — Sangat Rendah</option>
                 <option value="1">II — Rendah</option>
                 <option value="2">III — Sedang</option>
                 <option value="3">IV — Tinggi</option>
                 <option value="4">V — Sangat Tinggi</option>
               </select>
+              <div class="custom-select" id="jkkCustom">
+                <button type="button" class="custom-select__trigger" id="jkkTrigger">I — Sangat Rendah</button>
+                <div class="custom-select__panel" id="jkkPanel">
+                  <div class="custom-select__option" data-value="0" aria-selected="true">I — Sangat Rendah</div>
+                  <div class="custom-select__option" data-value="1">II — Rendah</div>
+                  <div class="custom-select__option" data-value="2">III — Sedang</div>
+                  <div class="custom-select__option" data-value="3">IV — Tinggi</div>
+                  <div class="custom-select__option" data-value="4">V — Sangat Tinggi</div>
+                </div>
+              </div>
             </div>
           </div>
 
-          <!-- THR -->
-          <div class="toggle-row">
+          <!-- THR — Animated Toggle -->
+          <label class="toggle-switch" id="thrToggle">
             <input type="checkbox" id="thr">
-            <label for="thr">Terima THR/Bonus tahun ini?</label>
-          </div>
+            <div class="toggle-switch__track"><div class="toggle-switch__knob"></div></div>
+            <span class="toggle-switch__label">Terima THR/Bonus tahun ini?</span>
+          </label>
 
           <div class="field field--hidden" id="thrRow">
             <label class="field__label" for="thrAmount">Jumlah THR/Bonus (Rp)</label>
-            <input type="text" id="thrAmount" class="field__input" placeholder="Sama dengan 1× gaji" inputmode="numeric" autocomplete="off">
+            <input type="text" id="thrAmount" class="field__input" placeholder="Sama dengan 1x gaji" inputmode="numeric" autocomplete="off">
           </div>
         </div>
 
@@ -170,7 +213,7 @@
         <details class="explainer">
           <summary>Lihat cara hitung TER PPh 21</summary>
           <div class="explainer__body">
-            PPh 21 bulanan dihitung dengan Tarif Efektif Rata-rata (TER) berdasarkan PP 58/2023. Bruto TER = gaji + tunjangan JKK + JKM + BPJS Kes employer. Kategori TER ditentukan oleh status PTKP: A (TK/0, TK/1, K/0), B (TK/2, TK/3, K/1, K/2), C (K/3). Di Desember, dilakukan true-up: selisih PPh setahun (progresif) dikurangi PPh Jan–Nov (via TER).
+            PPh 21 bulanan dihitung dengan Tarif Efektif Rata-rata (TER) berdasarkan PP 58/2023. Bruto TER = gaji + tunjangan JKK + JKM + BPJS Kes employer. Kategori TER ditentukan oleh status PTKP: A (TK/0, TK/1, K/0), B (TK/2, TK/3, K/1, K/2), C (K/3). Di Desember, dilakukan true-up: selisih PPh setahun (progresif) dikurangi PPh Jan&ndash;Nov (via TER).
           </div>
         </details>
 
@@ -189,6 +232,9 @@
         <div class="results-area" id="results">
           <!-- Hero Card -->
           <div class="result-card" id="heroCard"></div>
+
+          <!-- Donut Chart -->
+          <div class="result-card" id="donutCard"></div>
 
           <!-- Breakdown: Employee Deductions -->
           <div class="result-card" id="deductionCard"></div>
@@ -217,9 +263,9 @@
   <div class="sticky-bar" id="stickyBar">
     <div>
       <div class="sticky-bar__label" id="stickyLabel">Take-Home Pay</div>
-      <div class="sticky-bar__value" id="stickyValue">—</div>
+      <div class="sticky-bar__value" id="stickyValue">&mdash;</div>
     </div>
-    <button class="sticky-bar__btn" id="stickyJump">Lihat Detail ↓</button>
+    <button class="sticky-bar__btn" id="stickyJump">Lihat Detail &darr;</button>
   </div>
 
   <!-- Toast -->
@@ -229,9 +275,9 @@
   <footer class="footer">
     <div class="footer__inner">
       <div class="footer__col">
-        <h4>Disclaimer</h4>
-        <p>Hasil kalkulasi bersifat estimasi berdasarkan regulasi publik. Bukan konsultasi pajak resmi. Konsultasikan dengan konsultan pajak untuk keputusan final.</p>
-        <p class="footer__disclaimer">100% client-side. Data tidak dikirim ke server mana pun.</p>
+        <h4>Tentang</h4>
+        <p>HitungPajak &mdash; kalkulator pajak & gaji Indonesia. 100% client-side, tanpa cookie, tanpa data pribadi dikirim ke server mana pun.</p>
+        <p class="footer__disclaimer">Hasil kalkulasi bersifat estimasi berdasarkan regulasi publik. Bukan konsultasi pajak resmi. Konsultasikan dengan konsultan pajak untuk keputusan final.</p>
       </div>
       <div class="footer__col">
         <h4>Dasar Hukum</h4>
@@ -240,9 +286,9 @@
           <li>UU HPP 7/2021 (tarif progresif)</li>
           <li>PMK 101/2016 (PTKP)</li>
           <li>Perpres 64/2020 (BPJS Kesehatan)</li>
-          <li>PP 44–46/2015 (BPJS Ketenagakerjaan)</li>
+          <li>PP 44&ndash;46/2015 (BPJS Ketenagakerjaan)</li>
         </ul>
-        <p class="footer__verify">Diverifikasi: 2026-12-30 · Pending: TER lampiran, cap JP 2026, KRIS</p>
+        <p class="footer__verify">Diverifikasi: 2026-12-30 &middot; Pending: TER lampiran, cap JP 2026, KRIS</p>
       </div>
       <div class="footer__col">
         <h4>Navigasi</h4>
@@ -255,96 +301,92 @@
 
   <script type="module">
     import { simulasiTHP, grossUp } from './app.js';
+    import {
+      initShell, initCustomSelect, initToggle, renderDonut,
+      setupRupiahInput, setRupiahValue, getRaw, tweenTo, fmt, pct
+    } from './ui.js';
 
     const $ = id => document.getElementById(id);
-    const fmt = n => new Intl.NumberFormat('id-ID').format(Math.round(n));
-    const pct = n => (n * 100).toFixed(1);
 
-    // --- Rupiah input formatting ---
-    function setupRupiahInput(input) {
-      input.addEventListener('input', function() {
-        var raw = input.value.replace(/\D/g, '');
-        var num = parseInt(raw) || 0;
-        input.dataset.raw = num;
-        if (!num) { input.value = ''; return; }
-        var formatted = new Intl.NumberFormat('id-ID').format(num);
-        var curEnd = input.selectionStart;
-        var prevLen = input.value.length;
-        input.value = formatted;
-        var diff = formatted.length - prevLen;
-        input.setSelectionRange(curEnd + diff, curEnd + diff);
-      });
-    }
+    initShell();
 
-    function getRaw(id) { return parseInt($(id).dataset.raw) || parseInt($(id).value.replace(/\D/g, '')) || 0; }
+    // --- Custom dropdowns ---
+    initCustomSelect($('ptkpCustom'), $('ptkp'), () => calculate());
+    initCustomSelect($('jkkCustom'), $('jkk'), () => calculate());
 
+    // --- Animated toggle ---
+    initToggle($('thrToggle'), checked => {
+      $('thrRow').classList.toggle('field--hidden', !checked);
+      calculate();
+    });
+
+    // --- Rupiah input setup ---
     setupRupiahInput($('gaji'));
     setupRupiahInput($('thrAmount'));
 
-    // --- Number tween ---
-    var reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    // --- Salary slider sync ---
+    const slider = $('gajiSlider');
+    slider.addEventListener('input', () => {
+      const val = parseInt(slider.value);
+      setRupiahValue($('gaji'), val);
+      calculate();
+    });
 
-    function tweenTo(el, target, duration) {
-      if (reducedMotion) { el.textContent = 'Rp ' + fmt(target); return; }
-      duration = duration || 280;
-      var from = parseInt(el.dataset.current) || 0;
-      if (el._raf) cancelAnimationFrame(el._raf);
-      el.dataset.current = target;
-      var start = performance.now();
-      var diff = target - from;
-      function frame(now) {
-        var t = Math.min((now - start) / duration, 1);
-        var eased = 1 - Math.pow(1 - t, 3);
-        el.textContent = 'Rp ' + fmt(from + diff * eased);
-        if (t < 1) el._raf = requestAnimationFrame(frame);
-      }
-      el._raf = requestAnimationFrame(frame);
+    $('gaji').addEventListener('input', () => {
+      const raw = getRaw('gaji');
+      if (raw >= 1000000 && raw <= 100000000) slider.value = raw;
+    });
+
+    // --- URL query param ---
+    const urlGaji = new URLSearchParams(location.search).get('gaji');
+    const defaultGaji = urlGaji ? parseInt(urlGaji) : 10000000;
+    if (defaultGaji > 0) {
+      setRupiahValue($('gaji'), defaultGaji);
+      slider.value = Math.min(Math.max(defaultGaji, 1000000), 100000000);
     }
 
     // --- Sliding tab indicator ---
-    var slider = $('modeSlider');
-    document.querySelectorAll('input[name="mode"]').forEach(function(r) {
-      r.addEventListener('change', function() {
-        slider.classList.toggle('right', r.value === 'grossup');
+    const modeSlider = $('modeSlider');
+    document.querySelectorAll('input[name="mode"]').forEach(r => {
+      r.addEventListener('change', () => {
+        modeSlider.classList.toggle('right', r.value === 'grossup');
         $('gajiLabel').textContent = r.value === 'grossup' ? 'Target THP Bersih /bulan (Rp)' : 'Gaji Bruto Bulanan (Rp)';
         calculate();
       });
     });
 
     // --- Presets ---
-    $('presets').addEventListener('click', function(e) {
-      var chip = e.target.closest('.preset-chip');
+    $('presets').addEventListener('click', e => {
+      const chip = e.target.closest('.preset-chip');
       if (!chip) return;
-      var val = parseInt(chip.dataset.value);
-      $('gaji').value = new Intl.NumberFormat('id-ID').format(val);
-      $('gaji').dataset.raw = val;
-      calculate();
-    });
-
-    // --- THR toggle ---
-    $('thr').addEventListener('change', function(e) {
-      $('thrRow').classList.toggle('field--hidden', !e.target.checked);
+      const val = parseInt(chip.dataset.value);
+      setRupiahValue($('gaji'), val);
+      slider.value = val;
       calculate();
     });
 
     // --- Render ---
+    function getComputedColor(name) {
+      return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    }
+
     function renderResults(r, mode) {
-      var el = $('results');
-      var isGross = mode === 'grossup';
-      var gaji = isGross ? r.grossNeeded : r.gajiBruto;
+      const isGross = mode === 'grossup';
+      const gaji = isGross ? r.grossNeeded : r.gajiBruto;
+      const prevHero = $('heroValue');
+      const prevVal = prevHero ? (parseInt(prevHero.dataset.current) || 0) : 0;
+
+      const netPct = (r.takeHomePay / gaji * 100).toFixed(1);
+      const taxPct = (r.pph21Monthly / gaji * 100).toFixed(1);
+      const bpjsPct = (r.totalEmployeeBPJS / gaji * 100).toFixed(1);
 
       // Hero card
-      var hero = $('heroCard');
-      var netPct = (r.takeHomePay / gaji * 100).toFixed(1);
-      var taxPct = (r.pph21Monthly / gaji * 100).toFixed(1);
-      var bpjsPct = (r.totalEmployeeBPJS / gaji * 100).toFixed(1);
-
       if (isGross) {
-        var thpJanNov = r.grossNeeded - r.pph21RegularPerBulan - r.totalEmployeeBPJS;
-        var thpDes = r.grossNeeded - r.pph21Desember - r.totalEmployeeBPJS;
-        hero.innerHTML =
+        const thpJanNov = r.grossNeeded - r.pph21RegularPerBulan - r.totalEmployeeBPJS;
+        const thpDes = r.grossNeeded - r.pph21Desember - r.totalEmployeeBPJS;
+        $('heroCard').innerHTML =
           '<div class="result-hero__eyebrow">Gaji Bruto Kontrak Dibutuhkan</div>' +
-          '<div class="result-hero__value" id="heroValue">Rp ' + fmt(r.grossNeeded) + '</div>' +
+          '<div class="result-hero__value" id="heroValue" data-current="' + prevVal + '">Rp ' + fmt(prevVal || r.grossNeeded) + '</div>' +
           '<div class="result-hero__sub">TER ' + (r.terRate * 100).toFixed(2) + '% &middot; PPh 21: Rp ' + fmt(r.pph21Monthly) + '/bln</div>' +
           '<div class="comp-bar" style="margin-top:16px">' +
             '<div class="comp-bar__seg comp-bar__seg--net" style="width:' + netPct + '%"></div>' +
@@ -358,16 +400,16 @@
           '</div>' +
           '<div style="margin-top:20px"><h3 style="margin-bottom:12px">Kas Aktual per Bulan</h3>' +
           '<div class="cf-compare">' +
-            '<div class="cf-bar"><div class="cf-bar__label"><span>THP Jan–Nov</span><span class="num">Rp ' + fmt(thpJanNov) + '</span></div>' +
+            '<div class="cf-bar"><div class="cf-bar__label"><span>THP Jan&ndash;Nov</span><span class="num">Rp ' + fmt(thpJanNov) + '</span></div>' +
               '<div class="cf-bar__track"><div class="cf-bar__fill cf-bar__fill--regular" style="width:' + (thpJanNov / Math.max(thpJanNov, thpDes) * 100) + '%"></div></div></div>' +
             '<div class="cf-bar"><div class="cf-bar__label"><span>THP Desember (true-up)</span><span class="num">Rp ' + fmt(thpDes) + '</span></div>' +
               '<div class="cf-bar__track"><div class="cf-bar__fill cf-bar__fill--dec" style="width:' + (thpDes / Math.max(thpJanNov, thpDes) * 100) + '%"></div></div></div>' +
           '</div>' +
           '<table class="breakdown" style="margin-top:12px"><tr class="row-total"><td>THP rata-rata /bulan</td><td class="num">Rp ' + fmt(r.thpRataPerBulan) + '</td></tr></table></div>';
       } else {
-        hero.innerHTML =
+        $('heroCard').innerHTML =
           '<div class="result-hero__eyebrow">Take-Home Pay Bulanan</div>' +
-          '<div class="result-hero__value" id="heroValue">Rp ' + fmt(r.takeHomePay) + '</div>' +
+          '<div class="result-hero__value" id="heroValue" data-current="' + prevVal + '">Rp ' + fmt(prevVal || r.takeHomePay) + '</div>' +
           '<div class="result-hero__sub">TER ' + (r.terRate * 100).toFixed(2) + '% &middot; PPh 21: Rp ' + fmt(r.pph21Monthly) + '/bln</div>' +
           '<div class="comp-bar" style="margin-top:16px">' +
             '<div class="comp-bar__seg comp-bar__seg--net" style="width:' + netPct + '%"></div>' +
@@ -380,6 +422,13 @@
             '<span><i style="background:var(--color-bpjs)"></i>BPJS ' + bpjsPct + '%</span>' +
           '</div>';
       }
+
+      // Donut chart
+      renderDonut($('donutCard'), [
+        { label: 'Bersih', value: r.takeHomePay, color: getComputedColor('--color-net'), display: fmt(r.takeHomePay) },
+        { label: 'PPh 21', value: r.pph21Monthly, color: getComputedColor('--color-tax'), display: fmt(r.pph21Monthly) },
+        { label: 'BPJS', value: r.totalEmployeeBPJS, color: getComputedColor('--color-bpjs'), display: fmt(r.totalEmployeeBPJS) },
+      ]);
 
       // Deduction card
       $('deductionCard').innerHTML =
@@ -405,9 +454,9 @@
         '</table>';
 
       // Annual card
-      var thpJanNovNormal = gaji - r.pph21RegularPerBulan - r.totalEmployeeBPJS;
-      var thpDesNormal = gaji - r.pph21Desember - r.totalEmployeeBPJS;
-      var maxThp = Math.max(thpJanNovNormal, thpDesNormal, 1);
+      const thpJanNovNormal = gaji - r.pph21RegularPerBulan - r.totalEmployeeBPJS;
+      const thpDesNormal = gaji - r.pph21Desember - r.totalEmployeeBPJS;
+      const maxThp = Math.max(thpJanNovNormal, thpDesNormal, 1);
 
       $('annualCard').innerHTML =
         '<h3>Kalkulasi Tahunan (True-Up Desember)</h3>' +
@@ -420,13 +469,13 @@
           '<tr><td>PTKP (' + r.ptkpStatus + ')</td><td class="num">- Rp ' + fmt(r.ptkpAmount) + '</td></tr>' +
           '<tr><td>PKP</td><td class="num">Rp ' + fmt(r.pkp) + '</td></tr>' +
           '<tr class="row-total"><td>PPh 21 Setahun</td><td class="num">Rp ' + fmt(r.pph21Setahun) + '</td></tr>' +
-          '<tr><td>PPh Jan–Nov (via TER)</td><td class="num">Rp ' + fmt(r.pph21RegularPerBulan) + ' &times; 11</td></tr>' +
+          '<tr><td>PPh Jan&ndash;Nov (via TER)</td><td class="num">Rp ' + fmt(r.pph21RegularPerBulan) + ' &times; 11</td></tr>' +
           '<tr><td>PPh Desember (selisih)</td><td class="num">Rp ' + fmt(r.pph21Desember) + '</td></tr>' +
         '</table>' +
         (isGross ? '' :
-        '<div style="margin-top:20px"><h3 style="margin-bottom:12px">Kas Aktual: Jan–Nov vs Desember</h3>' +
+        '<div style="margin-top:20px"><h3 style="margin-bottom:12px">Kas Aktual: Jan&ndash;Nov vs Desember</h3>' +
         '<div class="cf-compare">' +
-          '<div class="cf-bar"><div class="cf-bar__label"><span>THP Jan–Nov</span><span class="num">Rp ' + fmt(thpJanNovNormal) + '</span></div>' +
+          '<div class="cf-bar"><div class="cf-bar__label"><span>THP Jan&ndash;Nov</span><span class="num">Rp ' + fmt(thpJanNovNormal) + '</span></div>' +
             '<div class="cf-bar__track"><div class="cf-bar__fill cf-bar__fill--regular" style="width:' + (thpJanNovNormal / maxThp * 100) + '%"></div></div></div>' +
           '<div class="cf-bar"><div class="cf-bar__label"><span>THP Desember</span><span class="num">Rp ' + fmt(thpDesNormal) + '</span></div>' +
             '<div class="cf-bar__track"><div class="cf-bar__fill cf-bar__fill--dec" style="width:' + (thpDesNormal / maxThp * 100) + '%"></div></div></div>' +
@@ -440,23 +489,26 @@
           '<tr class="row-total"><td>THP rata-rata /bln</td><td class="num">Rp ' + fmt(r.thpRataPerBulan) + '</td></tr>' +
         '</table>';
 
-      el.classList.add('visible');
+      $('results').classList.add('visible');
       $('copyBtn').style.display = 'inline-flex';
 
       // Mobile sticky bar
-      var heroVal = isGross ? r.grossNeeded : r.takeHomePay;
-      var heroLabel = isGross ? 'Gaji Bruto Dibutuhkan' : 'Take-Home Pay';
+      const heroVal = isGross ? r.grossNeeded : r.takeHomePay;
+      const heroLabel = isGross ? 'Gaji Bruto Dibutuhkan' : 'Take-Home Pay';
       $('stickyLabel').textContent = heroLabel;
       $('stickyValue').textContent = 'Rp ' + fmt(heroVal);
       $('stickyBar').classList.add('visible');
 
       // Tween hero number
-      var heroEl = $('heroValue');
+      const heroEl = $('heroValue');
       if (heroEl) tweenTo(heroEl, heroVal);
+
+      // Re-init spotlight on new result cards
+      import('./ui.js').then(m => m.initSpotlight('.result-card'));
     }
 
     function calculate() {
-      var gaji = getRaw('gaji');
+      const gaji = getRaw('gaji');
       if (gaji <= 0) {
         $('results').classList.remove('visible');
         $('copyBtn').style.display = 'none';
@@ -465,98 +517,46 @@
         return;
       }
 
-      var ptkp = $('ptkp').value;
-      var jkkGroup = parseInt($('jkk').value) || 0;
-      var thr = $('thr').checked;
-      var thrAmount = thr ? (getRaw('thrAmount') || gaji) : 0;
-      var mode = document.querySelector('input[name="mode"]:checked').value;
+      const ptkpVal = $('ptkp').value;
+      const jkkGroup = parseInt($('jkk').value) || 0;
+      const thr = $('thr').checked;
+      const thrAmount = thr ? (getRaw('thrAmount') || gaji) : 0;
+      const mode = document.querySelector('input[name="mode"]:checked').value;
 
       if (mode === 'grossup') {
-        var r = grossUp(gaji, ptkp, jkkGroup);
+        const r = grossUp(gaji, ptkpVal, jkkGroup);
         $('grossupNote').textContent = 'Target THP: Rp ' + fmt(gaji) + '/bln \u2192 butuh gaji bruto Rp ' + fmt(r.grossNeeded) + '/bln';
         $('grossupNote').classList.add('visible');
         renderResults(r, 'grossup');
       } else {
         $('grossupNote').textContent = '';
         $('grossupNote').classList.remove('visible');
-        var r = simulasiTHP({ gajiBruto: gaji, ptkpStatus: ptkp, jkkGroup: jkkGroup, jumlahTHR: thrAmount });
+        const r = simulasiTHP({ gajiBruto: gaji, ptkpStatus: ptkpVal, jkkGroup: jkkGroup, jumlahTHR: thrAmount });
         renderResults(r, 'net');
       }
     }
 
     // Input listeners
-    ['gaji', 'ptkp', 'jkk', 'thrAmount'].forEach(function(id) {
-      $(id) && $(id).addEventListener('input', calculate);
-    });
+    $('gaji').addEventListener('input', calculate);
+    $('thrAmount').addEventListener('input', calculate);
 
     // Copy to clipboard
-    $('copyBtn').addEventListener('click', function() {
-      var text = $('results').innerText;
-      navigator.clipboard.writeText(text).then(function() {
-        var toast = $('toast');
+    $('copyBtn').addEventListener('click', () => {
+      const text = $('results').innerText;
+      navigator.clipboard.writeText(text).then(() => {
+        const toast = $('toast');
         toast.classList.add('show');
-        setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+        setTimeout(() => toast.classList.remove('show'), 2200);
       });
     });
 
     // Mobile sticky jump
-    $('stickyJump').addEventListener('click', function() {
+    $('stickyJump').addEventListener('click', () => {
       $('results').scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
 
-    // --- Shell: Theme Toggle ---
-    (function(){
-      var html = document.documentElement;
-      var toggle = $('themeToggle');
-      var sun = toggle.querySelector('.icon-sun');
-      var moon = toggle.querySelector('.icon-moon');
-
-      function syncIcons() {
-        var dark = html.getAttribute('data-theme') === 'dark';
-        sun.style.display = dark ? 'none' : 'block';
-        moon.style.display = dark ? 'block' : 'none';
-      }
-      syncIcons();
-
-      toggle.addEventListener('click', function(){
-        var dark = html.getAttribute('data-theme') === 'dark';
-        if (dark) html.removeAttribute('data-theme');
-        else html.setAttribute('data-theme','dark');
-        localStorage.setItem('hp-theme', dark ? 'light' : 'dark');
-        syncIcons();
-      });
-    })();
-
-    // --- Shell: Apps Switcher ---
-    (function(){
-      var btn = $('appsSwitcher');
-      var drop = $('appsDropdown');
-      btn.addEventListener('click', function(e){ e.stopPropagation(); drop.classList.toggle('open'); });
-      document.addEventListener('click', function(){ drop.classList.remove('open'); });
-    })();
-
-    // --- Shell: Mobile Drawer ---
-    (function(){
-      var menuBtn = $('menuToggle');
-      var drawer = $('drawer');
-      var backdrop = $('drawerBackdrop');
-      var closeBtn = $('drawerClose');
-
-      function open(){ drawer.classList.add('open'); backdrop.classList.add('open'); document.body.style.overflow='hidden'; }
-      function close(){ drawer.classList.remove('open'); backdrop.classList.remove('open'); document.body.style.overflow=''; }
-
-      menuBtn.addEventListener('click', open);
-      closeBtn.addEventListener('click', close);
-      backdrop.addEventListener('click', close);
-    })();
-
-    // --- Beta Strip ---
-    (function(){
-      var strip = $('betaStrip');
-      var btn = $('betaDismiss');
-      if (sessionStorage.getItem('hp-beta-dismissed')) strip.classList.add('hidden');
-      btn.addEventListener('click', function(){ strip.classList.add('hidden'); sessionStorage.setItem('hp-beta-dismissed','1'); });
-    })();
+    // --- CRITICAL: Auto-calculate on page load ---
+    calculate();
   </script>
 </body>
 </html>
