@@ -11,6 +11,20 @@
   <meta property="og:description" content="Kalkulator pajak dan gaji Indonesia: simulasi take-home pay, PPh 21 TER, BPJS, gross-up. 100% gratis, tanpa login.">
   <meta property="og:url" content="https://pajak.apektahua.site/">
   <meta property="og:type" content="website">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "HitungPajak",
+    "url": "https://pajak.apektahua.site/",
+    "description": "Kalkulator pajak dan gaji Indonesia: PPh 21 TER, BPJS, gross-up, PPh Final UMKM. 100% gratis, tanpa login.",
+    "potentialAction": {
+      "@type": "SearchAction",
+      "target": "https://pajak.apektahua.site/simulasi-thp?gaji={search_term_string}",
+      "query-input": "required name=search_term_string"
+    }
+  }
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
@@ -60,7 +74,7 @@
       <div class="topbar__center">
         <a href="/" class="topbar__link topbar__link--active">Beranda</a>
         <a href="/simulasi-thp" class="topbar__link">Simulasi THP</a>
-        <span class="topbar__link--disabled">PPh UMKM <span class="pill-soon">Segera</span></span>
+        <a href="/pph-umkm" class="topbar__link">PPh UMKM</a>
         <span class="topbar__link--disabled">Bandingkan <span class="pill-soon">Segera</span></span>
       </div>
       <div class="topbar__right" style="position:relative">
@@ -100,7 +114,7 @@
     <nav class="drawer__nav">
       <a href="/" class="drawer__link drawer__link--active">Beranda</a>
       <a href="/simulasi-thp" class="drawer__link">Simulasi THP</a>
-      <span class="drawer__link drawer__link--disabled">PPh UMKM <span class="pill-soon">Segera</span></span>
+      <a href="/pph-umkm" class="drawer__link">PPh UMKM</a>
       <span class="drawer__link drawer__link--disabled">Bandingkan <span class="pill-soon">Segera</span></span>
     </nav>
     <div style="border-top:1px solid var(--border-subtle);padding-top:var(--space-4)">
@@ -164,11 +178,14 @@
           <h3>Karyawan vs Freelance / UMKM</h3>
           <p>Bandingkan take-home bersih setahun: gaji karyawan vs penghasilan freelance/UMKM (PPh Final 0,5%).</p>
         </div>
-        <div class="tool-card tool-card--disabled reveal--init" style="transition-delay:320ms">
-          <span class="tool-card__badge tool-card__badge--soon">Segera</span>
-          <h3>Kalkulator PPh Final 0,5% UMKM</h3>
-          <p>Hitung pajak UMKM dari omzet bruto. Lengkap dengan batas waktu pemakaian tarif per jenis WP.</p>
-        </div>
+        <a href="/pph-umkm" class="tool-card reveal--init" style="transition-delay:320ms">
+          <div>
+            <span class="tool-card__badge tool-card__badge--live">Live</span>
+            <h3 style="margin-top:var(--space-3)">Kalkulator PPh Final 0,5% UMKM</h3>
+            <p>Hitung pajak UMKM dari omzet bruto. PTKP omzet 500 juta untuk WP OP. Cek sisa masa berlaku tarif per jenis WP.</p>
+          </div>
+          <span class="btn-ghost" style="white-space:nowrap">Buka Tool &rarr;</span>
+        </a>
       </div>
     </section>
   </main>
@@ -196,6 +213,7 @@
         <h4>Navigasi</h4>
         <a href="/">Beranda</a>
         <a href="/simulasi-thp">Simulasi THP</a>
+        <a href="/pph-umkm">PPh UMKM</a>
         <a href="https://apektahua.site/">ApekTahua Hub</a>
       </div>
     </div>

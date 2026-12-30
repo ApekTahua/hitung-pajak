@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kalkulator PPh Final 0,5% UMKM 2026 | HitungPajak</title>
+  <meta name="description" content="Hitung PPh Final 0,5% untuk UMKM berdasarkan PP 55/2022. PTKP omzet 500 juta untuk WP Orang Pribadi. Cek sisa masa berlaku tarif. Gratis, tanpa login.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://pajak.apektahua.site/pph-umkm">
+  <meta property="og:title" content="Kalkulator PPh Final 0,5% UMKM 2026 | HitungPajak">
+  <meta property="og:description" content="Hitung PPh Final 0,5% UMKM. PTKP omzet 500jt untuk OP. Cek sisa masa berlaku tarif PP 55/2022.">
+  <meta property="og:url" content="https://pajak.apektahua.site/pph-umkm">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script>
+    (function(){
+      var t = localStorage.getItem('hp-theme');
+      if (t) document.documentElement.setAttribute('data-theme', t);
+      else if (window.matchMedia('(prefers-color-scheme:light)').matches) document.documentElement.setAttribute('data-theme','light');
+    })();
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Kalkulator PPh Final UMKM Indonesia",
+    "description": "Hitung PPh Final 0,5% untuk UMKM berdasarkan PP 55/2022 dan UU HPP",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Any",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "IDR" }
+  }
+  </script>
+</head>
+<body>
+  <!-- Atmospheric Background -->
+  <div class="atmosphere" aria-hidden="true">
+    <div class="atmosphere__dots"></div>
+    <div class="atmosphere__aurora"></div>
+    <div class="atmosphere__grain"></div>
+  </div>
+
+  <svg class="sr-only" aria-hidden="true">
+    <defs>
+      <filter id="grain">
+        <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" stitchTiles="stitch"/>
+        <feColorMatrix type="saturate" values="0"/>
+      </filter>
+    </defs>
+  </svg>
+
+  <!-- Top Bar -->
+  <nav class="topbar">
+    <div class="topbar__inner">
+      <div class="topbar__left">
+        <a href="/" class="topbar__brand">Hitung<span>Pajak</span></a>
+        <span class="badge-beta">BETA</span>
+        <a href="https://apektahua.site/" class="topbar__back">&larr; apektahua.site</a>
+      </div>
+      <div class="topbar__center">
+        <a href="/" class="topbar__link">Beranda</a>
+        <a href="/simulasi-thp" class="topbar__link">Simulasi THP</a>
+        <a href="/pph-umkm" class="topbar__link topbar__link--active">PPh UMKM</a>
+        <span class="topbar__link--disabled">Bandingkan <span class="pill-soon">Segera</span></span>
+      </div>
+      <div class="topbar__right" style="position:relative">
+        <button class="topbar__btn" id="appsSwitcher" aria-label="Apps">
+          <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="3" cy="3" r="1"/><circle cx="9" cy="3" r="1"/><circle cx="15" cy="3" r="1"/><circle cx="3" cy="9" r="1"/><circle cx="9" cy="9" r="1"/><circle cx="15" cy="9" r="1"/><circle cx="3" cy="15" r="1"/><circle cx="9" cy="15" r="1"/><circle cx="15" cy="15" r="1"/></svg>
+        </button>
+        <div class="apps-dropdown" id="appsDropdown">
+          <a href="/" class="apps-dropdown__item">HitungPajak</a>
+          <a href="https://apektahua.site/" class="apps-dropdown__item" target="_blank" rel="noopener">Hub ApekTahua <span class="apps-dropdown__status">&nearr;</span></a>
+        </div>
+        <button class="topbar__btn" id="themeToggle" aria-label="Ganti tema">
+          <svg class="icon-sun" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="9" cy="9" r="4"/><path d="M9 1v2M9 15v2M1 9h2M15 9h2M3.3 3.3l1.4 1.4M13.3 13.3l1.4 1.4M13.3 3.3l1.4 1.4M3.3 13.3l1.4 1.4"/></svg>
+          <svg class="icon-moon" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" style="display:none"><path d="M15.1 10.4A7 7 0 0 1 7.6 2.9 7 7 0 1 0 15.1 10.4Z"/></svg>
+        </button>
+        <button class="topbar__btn topbar__hamburger" id="menuToggle" aria-label="Menu">
+          <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M2 4.5h14M2 9h14M2 13.5h14"/></svg>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Beta Strip -->
+  <div class="beta-strip" id="betaStrip">
+    <span>Beta &middot; Kalkulasi berdasarkan regulasi terbaru. <a href="#footer-hukum" style="color:inherit;text-decoration:underline">Lihat dasar hukum &darr;</a></span>
+    <button class="beta-strip__dismiss" id="betaDismiss" aria-label="Tutup">&times;</button>
+  </div>
+
+  <!-- Mobile Drawer -->
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="drawer" id="drawer">
+    <div class="drawer__header">
+      <span style="font-weight:700;font-size:1rem">Menu</span>
+      <button class="drawer__close" id="drawerClose" aria-label="Tutup">
+        <svg viewBox="0 0 18 18" width="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 4l10 10M14 4L4 14"/></svg>
+      </button>
+    </div>
+    <nav class="drawer__nav">
+      <a href="/" class="drawer__link">Beranda</a>
+      <a href="/simulasi-thp" class="drawer__link">Simulasi THP</a>
+      <a href="/pph-umkm" class="drawer__link drawer__link--active">PPh UMKM</a>
+      <span class="drawer__link drawer__link--disabled">Bandingkan <span class="pill-soon">Segera</span></span>
+    </nav>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="container">
+    <div class="workbench">
+      <!-- Left: Form -->
+      <div class="workbench__form">
+        <div class="form-card">
+          <div class="form-card__title">
+            <h2>Kalkulator PPh Final UMKM</h2>
+            <p>PP 55/2022 &middot; Tarif 0,5% omzet bruto</p>
+          </div>
+
+          <!-- Omzet Input -->
+          <div class="field">
+            <label class="field__label" for="omzet">Omzet Bulanan (Rp)</label>
+            <input type="text" id="omzet" class="field__input" value="50.000.000" data-raw="50000000" inputmode="numeric" autocomplete="off">
+          </div>
+
+          <!-- Presets -->
+          <div class="presets" id="presets">
+            <button type="button" class="preset-chip" data-val="10000000">10 jt</button>
+            <button type="button" class="preset-chip" data-val="30000000">30 jt</button>
+            <button type="button" class="preset-chip" data-val="50000000">50 jt</button>
+            <button type="button" class="preset-chip" data-val="100000000">100 jt</button>
+            <button type="button" class="preset-chip" data-val="300000000">300 jt</button>
+          </div>
+
+          <!-- Jenis WP & Tahun Mulai -->
+          <div class="field-row">
+            <div class="field">
+              <label class="field__label">Jenis Wajib Pajak</label>
+              <select id="jenisWP" class="sr-only" aria-hidden="true" tabindex="-1">
+                <option value="OP" selected>Orang Pribadi</option>
+                <option value="PT">PT (Perseroan Terbatas)</option>
+                <option value="CV">CV / Firma / Koperasi</option>
+              </select>
+              <div class="custom-select" id="jenisWPCustom">
+                <button type="button" class="custom-select__trigger" id="jenisWPTrigger">Orang Pribadi</button>
+                <div class="custom-select__panel" id="jenisWPPanel">
+                  <div class="custom-select__option" data-value="OP" aria-selected="true">Orang Pribadi</div>
+                  <div class="custom-select__option" data-value="PT">PT (Perseroan Terbatas)</div>
+                  <div class="custom-select__option" data-value="CV">CV / Firma / Koperasi</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="field">
+              <label class="field__label">Tahun Mulai PP 55/2022</label>
+              <select id="tahunMulai" class="sr-only" aria-hidden="true" tabindex="-1">
+                <option value="2022">2022</option>
+                <option value="2023">2023</option>
+                <option value="2024">2024</option>
+                <option value="2025">2025</option>
+                <option value="2026" selected>2026</option>
+              </select>
+              <div class="custom-select" id="tahunMulaiCustom">
+                <button type="button" class="custom-select__trigger" id="tahunMulaiTrigger">2026</button>
+                <div class="custom-select__panel" id="tahunMulaiPanel">
+                  <div class="custom-select__option" data-value="2022">2022</div>
+                  <div class="custom-select__option" data-value="2023">2023</div>
+                  <div class="custom-select__option" data-value="2024">2024</div>
+                  <div class="custom-select__option" data-value="2025">2025</div>
+                  <div class="custom-select__option" data-value="2026" aria-selected="true">2026</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Info -->
+          <details class="info-accordion">
+            <summary>Cara hitung PPh Final UMKM</summary>
+            <p>
+              UMKM dengan omzet bruto &le; Rp 4,8 miliar/tahun dapat menggunakan tarif final 0,5% (PP 55/2022).
+              Untuk WP Orang Pribadi, omzet &le; Rp 500 juta/tahun tidak dikenai pajak (PTKP omzet, UU HPP Pasal 7 ayat 2a).
+              Pajak dihitung per bulan berdasarkan akumulasi omzet &mdash; bulan di mana kumulatif belum melewati 500 juta, PPh = 0.
+            </p>
+            <p>
+              Masa berlaku: WP OP = 7 tahun, PT = 4 tahun, CV/Firma/Koperasi = 3 tahun sejak terdaftar.
+              Setelah habis masa berlaku, wajib menggunakan tarif normal (progresif/umum).
+            </p>
+          </details>
+        </div>
+      </div>
+
+      <!-- Right: Results -->
+      <div class="workbench__result">
+        <div id="results" class="result-stack">
+          <!-- Hero Card -->
+          <div class="result-card result-card--hero glass reveal" id="heroCard"></div>
+
+          <!-- Monthly Breakdown -->
+          <div class="result-card glass reveal" id="monthlyCard"></div>
+
+          <!-- Eligibility -->
+          <div class="result-card glass reveal" id="eligibilityCard"></div>
+        </div>
+
+        <!-- Copy Button -->
+        <div style="display:flex;gap:var(--space-2);justify-content:center;margin-top:var(--space-4)" id="actionsRow">
+          <button class="btn-ghost" id="copyBtn" style="display:none">
+            <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="5" width="9" height="9" rx="1.5"/><path d="M5 11H3.5A1.5 1.5 0 0 1 2 9.5v-7A1.5 1.5 0 0 1 3.5 1h7A1.5 1.5 0 0 1 12 2.5V5"/></svg>
+            Salin Ringkasan
+          </button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Toast -->
+  <div class="toast" id="toast">Tersalin!</div>
+
+  <!-- Mobile Sticky Bar -->
+  <div class="sticky-bar" id="stickyBar">
+    <div>
+      <div class="sticky-bar__label" id="stickyLabel">PPh Final /tahun</div>
+      <div class="sticky-bar__value" id="stickyValue">-</div>
+    </div>
+    <a href="#heroCard" class="btn-shimmer btn-shimmer--sm">Lihat Detail</a>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer__inner">
+      <div class="footer__col">
+        <h4>Tentang</h4>
+        <p>HitungPajak &mdash; kalkulator pajak & gaji Indonesia. 100% client-side, tanpa cookie, tanpa data pribadi dikirim ke server mana pun.</p>
+        <p class="footer__disclaimer">Hasil kalkulasi bersifat estimasi berdasarkan regulasi publik. Bukan konsultasi pajak resmi. Konsultasikan dengan konsultan pajak untuk keputusan final.</p>
+      </div>
+      <div class="footer__col" id="footer-hukum">
+        <h4>Dasar Hukum</h4>
+        <ul>
+          <li><a href="https://jdih.kemenkeu.go.id/dok/pp-58-tahun-2023" target="_blank" rel="noopener">PP 58/2023</a>, <a href="https://jdih.kemenkeu.go.id/dok/pmk-168-tahun-2023" target="_blank" rel="noopener">PMK 168/2023</a> (TER PPh 21)</li>
+          <li><a href="https://jdih.kemenkeu.go.id/dok/uu-7-tahun-2021" target="_blank" rel="noopener">UU HPP 7/2021</a> (tarif progresif + PTKP omzet)</li>
+          <li><a href="https://jdih.kemenkeu.go.id/dok/101-pmk-010-2016" target="_blank" rel="noopener">PMK 101/2016</a> (PTKP)</li>
+          <li><a href="https://jdih.kemenkeu.go.id/dok/perpres-64-tahun-2020" target="_blank" rel="noopener">Perpres 64/2020</a> (BPJS Kesehatan)</li>
+          <li><a href="https://peraturan.bpk.go.id/Search?query=PP+44+2015+jaminan" target="_blank" rel="noopener">PP 44&ndash;46/2015</a> (BPJS Ketenagakerjaan)</li>
+        </ul>
+        <p class="footer__verify">Diverifikasi: 2026-12-30</p>
+      </div>
+      <div class="footer__col">
+        <h4>Navigasi</h4>
+        <a href="/">Beranda</a>
+        <a href="/simulasi-thp">Simulasi THP</a>
+        <a href="/pph-umkm">PPh UMKM</a>
+        <a href="https://apektahua.site/">ApekTahua Hub</a>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module">
+    import {
+      initShell, initCustomSelect, initToggle,
+      setupRupiahInput, setRupiahValue, getRaw, tweenTo, fmt, pct
+    } from './ui.js';
+
+    const $ = id => document.getElementById(id);
+
+    // Constants
+    const TARIF = 0.005;
+    const BATAS_OMZET = 4_800_000_000;
+    const PTKP_OMZET = 500_000_000;
+    const MAX_TAHUN = { OP: 7, PT: 4, CV: 3 };
+    const NAMA_WP = { OP: 'Orang Pribadi', PT: 'PT', CV: 'CV/Firma/Koperasi' };
+    const BULAN_NAMA = ['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
+
+    initShell();
+
+    // Setup rupiah input
+    setupRupiahInput($('omzet'));
+
+    // Custom selects
+    initCustomSelect($('jenisWPCustom'), $('jenisWP'), () => calculate());
+    initCustomSelect($('tahunMulaiCustom'), $('tahunMulai'), () => calculate());
+
+    function calculate() {
+      const omzetBulanan = getRaw('omzet');
+      if (omzetBulanan <= 0) {
+        $('results').classList.remove('visible');
+        $('copyBtn').style.display = 'none';
+        $('stickyBar').classList.remove('visible');
+        return;
+      }
+
+      const jenisWP = $('jenisWP').value;
+      const tahunMulai = parseInt($('tahunMulai').value);
+      const tahunSekarang = new Date().getFullYear();
+      const omzetTahunan = omzetBulanan * 12;
+      const ptkp = jenisWP === 'OP' ? PTKP_OMZET : 0;
+      const maxTahun = MAX_TAHUN[jenisWP];
+      const sisaTahun = Math.max(0, maxTahun - (tahunSekarang - tahunMulai));
+      const eligible = sisaTahun > 0 && omzetTahunan <= BATAS_OMZET;
+
+      // Monthly breakdown with cumulative PTKP logic
+      const months = [];
+      let cumOmzet = 0;
+      let cumPajak = 0;
+
+      for (let i = 0; i < 12; i++) {
+        cumOmzet += omzetBulanan;
+        let pphBulan = 0;
+        if (eligible) {
+          if (cumOmzet > ptkp) {
+            const prevCum = cumOmzet - omzetBulanan;
+            const prevTaxable = Math.max(0, prevCum - ptkp);
+            const curTaxable = cumOmzet - ptkp;
+            pphBulan = (curTaxable - prevTaxable) * TARIF;
+          }
+        }
+        cumPajak += pphBulan;
+        months.push({ bulan: BULAN_NAMA[i], omzet: omzetBulanan, cumOmzet, pphBulan, cumPajak });
+      }
+
+      const omzetKenaPajak = Math.max(0, omzetTahunan - ptkp);
+      const tarifEfektif = omzetTahunan > 0 ? (cumPajak / omzetTahunan * 100) : 0;
+
+      // Previous hero value for tween
+      const prevHero = $('heroValue');
+      const prevVal = prevHero ? (parseInt(prevHero.dataset.current) || 0) : 0;
+
+      // Hero card
+      const heroHTML = eligible
+        ? '<div class="result-hero__eyebrow">PPh Final UMKM per Tahun</div>' +
+          '<div class="result-hero__value" id="heroValue" data-current="' + prevVal + '">Rp ' + fmt(prevVal || cumPajak) + '</div>' +
+          '<div class="result-hero__sub">Tarif 0,5% &middot; Efektif ' + tarifEfektif.toFixed(2) + '% dari omzet</div>' +
+          (ptkp > 0 ? '<div class="result-hero__sub" style="margin-top:var(--space-2);opacity:0.8">PTKP omzet Rp ' + fmt(ptkp) + ' berlaku (WP ' + NAMA_WP[jenisWP] + ')</div>' : '') +
+          '<div class="result-hero__sub" style="margin-top:var(--space-2)">PPh rata-rata /bulan: <strong>Rp ' + fmt(Math.round(cumPajak / 12)) + '</strong></div>'
+        : '<div class="result-hero__eyebrow" style="color:var(--color-tax)">Tidak Eligible PPh Final UMKM</div>' +
+          '<div class="result-hero__value" id="heroValue" data-current="0" style="font-size:1.5rem">' +
+          (omzetTahunan > BATAS_OMZET ? 'Omzet melebihi Rp 4,8 M/tahun' : 'Masa berlaku habis (' + maxTahun + ' tahun)') +
+          '</div>' +
+          '<div class="result-hero__sub">Wajib menggunakan tarif pajak normal (progresif/umum)</div>';
+
+      $('heroCard').innerHTML = heroHTML;
+
+      // Monthly table
+      let tableHTML = '<h3>Rincian Bulanan ' + tahunSekarang + '</h3><table class="breakdown">' +
+        '<tr style="font-weight:600;border-bottom:2px solid var(--border)"><td>Bulan</td><td class="num">Omzet</td><td class="num">Kumulatif</td><td class="num">PPh</td></tr>';
+
+      months.forEach(m => {
+        const isZero = m.pphBulan === 0 && eligible;
+        tableHTML += '<tr' + (isZero ? ' style="opacity:0.5"' : '') + '>' +
+          '<td>' + m.bulan + '</td>' +
+          '<td class="num">Rp ' + fmt(m.omzet) + '</td>' +
+          '<td class="num">Rp ' + fmt(m.cumOmzet) + '</td>' +
+          '<td class="num">' + (isZero ? '<span style="color:var(--accent)">Rp 0 (PTKP)</span>' : 'Rp ' + fmt(Math.round(m.pphBulan))) + '</td>' +
+          '</tr>';
+      });
+
+      tableHTML += '<tr class="row-total"><td>Total</td><td></td><td class="num">Rp ' + fmt(omzetTahunan) + '</td><td class="num">Rp ' + fmt(Math.round(cumPajak)) + '</td></tr>';
+      tableHTML += '</table>';
+
+      if (ptkp > 0 && eligible) {
+        const bulanBebas = months.filter(m => m.pphBulan === 0).length;
+        if (bulanBebas > 0) {
+          tableHTML += '<p style="margin-top:var(--space-3);font-size:0.8125rem;color:var(--text-secondary)">' +
+            bulanBebas + ' bulan pertama bebas pajak karena akumulasi omzet belum melewati PTKP Rp ' + fmt(ptkp) + '.</p>';
+        }
+      }
+
+      $('monthlyCard').innerHTML = tableHTML;
+
+      // Eligibility card
+      let eligHTML = '<h3>Status Tarif PP 55/2022</h3><table class="breakdown">';
+      eligHTML += '<tr><td>Jenis WP</td><td class="num">' + NAMA_WP[jenisWP] + '</td></tr>';
+      eligHTML += '<tr><td>Masa berlaku tarif 0,5%</td><td class="num">' + maxTahun + ' tahun</td></tr>';
+      eligHTML += '<tr><td>Tahun mulai</td><td class="num">' + tahunMulai + '</td></tr>';
+      eligHTML += '<tr><td>Tahun berakhir</td><td class="num">' + (tahunMulai + maxTahun) + '</td></tr>';
+      eligHTML += '<tr class="row-total"><td>Sisa masa berlaku</td><td class="num">' +
+        (sisaTahun > 0 ? sisaTahun + ' tahun' : '<span style="color:var(--color-tax)">Habis</span>') + '</td></tr>';
+      eligHTML += '</table>';
+
+      if (omzetTahunan > BATAS_OMZET) {
+        eligHTML += '<p style="margin-top:var(--space-3);font-size:0.8125rem;color:var(--color-tax)">' +
+          'Omzet tahunan Rp ' + fmt(omzetTahunan) + ' melebihi batas Rp 4,8 miliar. Tidak dapat menggunakan tarif final 0,5%.</p>';
+      }
+
+      $('eligibilityCard').innerHTML = eligHTML;
+
+      // Show results
+      $('results').classList.add('visible');
+      $('copyBtn').style.display = 'inline-flex';
+
+      // Mobile sticky bar
+      $('stickyLabel').textContent = eligible ? 'PPh Final /tahun' : 'Tidak Eligible';
+      $('stickyValue').textContent = eligible ? 'Rp ' + fmt(Math.round(cumPajak)) : '-';
+      $('stickyBar').classList.add('visible');
+
+      // Tween hero number
+      const heroEl = $('heroValue');
+      if (heroEl && eligible) tweenTo(heroEl, Math.round(cumPajak));
+    }
+
+    // Input listener
+    $('omzet').addEventListener('input', calculate);
+
+    // Copy to clipboard
+    $('copyBtn').addEventListener('click', () => {
+      const text = $('results').innerText;
+      navigator.clipboard.writeText(text).then(() => {
+        const toast = $('toast');
+        toast.classList.add('show');
+        setTimeout(() => toast.classList.remove('show'), 2200);
+      });
+    });
+
+    // URL param support
+    const params = new URLSearchParams(location.search);
+    if (params.get('omzet')) {
+      setRupiahValue($('omzet'), parseInt(params.get('omzet')));
+    }
+
+    // Calculate on load
+    calculate();
+  </script>
+</body>
+</html>
