@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simulasi Take-Home Pay 2026 | Kalkulator Gaji Bersih Indonesia</title>
+  <meta name="description" content="Hitung gaji bersih (take-home pay) setelah PPh 21 TER, BPJS Kesehatan & Ketenagakerjaan. Gratis, instan, tanpa login. Data tidak dikirim ke server.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://hitung-pajak.vercel.app/simulasi-thp">
+  <link rel="stylesheet" href="style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Simulasi Take-Home Pay Indonesia",
+    "description": "Kalkulator gaji bersih setelah PPh 21, BPJS Kesehatan & Ketenagakerjaan",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Any",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "IDR" }
+  }
+  </script>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1><a href="/" style="text-decoration:none;color:inherit">Hitung<span>Pajak</span></a></h1>
+      <button class="theme-btn" id="themeToggle" aria-label="Ganti tema">Tema</button>
+    </header>
+
+    <h2 style="font-size:1.15rem;margin-bottom:4px">Simulasi Take-Home Pay</h2>
+    <p style="font-size:0.85rem;color:var(--muted);margin-bottom:20px">PPh 21 TER + BPJS Kesehatan & Ketenagakerjaan</p>
+
+    <!-- Mode -->
+    <div class="mode-tabs">
+      <input type="radio" name="mode" id="modeNet" value="net" checked>
+      <label for="modeNet">Bruto &rarr; Bersih</label>
+      <input type="radio" name="mode" id="modeGross" value="grossup">
+      <label for="modeGross">Gross-Up</label>
+    </div>
+    <select id="mode" style="display:none"></select>
+
+    <div class="form-group">
+      <label for="gaji" id="gajiLabel">Gaji Bruto Bulanan (Rp)</label>
+      <input type="number" id="gaji" placeholder="10000000" inputmode="numeric" min="0" step="100000">
+    </div>
+
+    <div class="row">
+      <div class="form-group">
+        <label for="ptkp">Status PTKP</label>
+        <select id="ptkp">
+          <option value="TK/0">TK/0 — Lajang</option>
+          <option value="TK/1">TK/1 — Lajang + 1</option>
+          <option value="TK/2">TK/2 — Lajang + 2</option>
+          <option value="TK/3">TK/3 — Lajang + 3</option>
+          <option value="K/0" selected>K/0 — Menikah</option>
+          <option value="K/1">K/1 — Menikah + 1</option>
+          <option value="K/2">K/2 — Menikah + 2</option>
+          <option value="K/3">K/3 — Menikah + 3</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="jkk">Risiko Kerja (JKK)</label>
+        <select id="jkk">
+          <option value="0">I — Sangat Rendah</option>
+          <option value="1">II — Rendah</option>
+          <option value="2">III — Sedang</option>
+          <option value="3">IV — Tinggi</option>
+          <option value="4">V — Sangat Tinggi</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="toggle-row">
+      <input type="checkbox" id="thr">
+      <label for="thr">Terima THR/Bonus tahun ini?</label>
+    </div>
+
+    <div class="form-group" id="thrRow">
+      <label for="thrAmount">Jumlah THR/Bonus (Rp)</label>
+      <input type="number" id="thrAmount" placeholder="Sama dengan 1x gaji" inputmode="numeric" min="0" step="100000">
+    </div>
+
+    <div id="grossupNote"></div>
+    <div id="results"></div>
+
+    <div class="actions" id="actionsRow" style="display:none">
+      <button class="btn" id="copyBtn">Salin Hasil</button>
+    </div>
+
+    <footer>
+      <strong>Disclaimer:</strong> Hasil kalkulasi ini bersifat estimasi berdasarkan regulasi publik yang berlaku.
+      Bukan merupakan konsultasi pajak resmi. Konsultasikan dengan konsultan pajak untuk keputusan final.<br><br>
+      Dasar hukum: PP 58/2023, PMK 168/2023 (TER PPh 21), UU HPP 7/2021 (tarif progresif),
+      PMK 101/2016 (PTKP), Perpres 64/2020 (BPJS Kesehatan), PP 44-46/2015 (BPJS Ketenagakerjaan).<br>
+      Terakhir diverifikasi: <strong>2026-12-30</strong> — tarif TER & BPJS perlu dicocokkan dengan aturan terbaru.<br><br>
+      100% client-side. Data tidak dikirim ke server mana pun.<br>
+      <a href="/">HitungPajak</a>
+    </footer>
+  </div>
+
+  <script type="module">
+    import { simulasiTHP, grossUp } from './app.js';
+
+    const $ = id => document.getElementById(id);
+    const fmt = n => new Intl.NumberFormat('id-ID').format(n);
+
+    function renderResults(r, mode) {
+      const el = $('results');
+      const isGross = mode === 'grossup';
+      const heroAmount = isGross ? r.thpRataPerBulan : r.takeHomePay;
+      const heroLabel = isGross ? 'THP Rata-Rata /bulan (setelah true-up)' : 'Take-Home Pay Bulanan';
+      const heroSub = isGross
+        ? `Gaji bruto: Rp ${fmt(r.grossNeeded)} &middot; TER ${(r.terRate * 100).toFixed(2)}%`
+        : `TER ${(r.terRate * 100).toFixed(2)}% &middot; PPh 21: Rp ${fmt(r.pph21Monthly)}/bln`;
+      el.innerHTML = `
+        <div class="result-card">
+          <h2>${heroLabel}</h2>
+          <div class="thp-big">Rp ${fmt(heroAmount)}</div>
+          <div class="thp-sub">${heroSub}</div>
+        </div>
+        <div class="result-card">
+          <h3>Potongan Karyawan /bulan</h3>
+          <table>
+            <tr><td>PPh 21 (TER)</td><td class="num">Rp ${fmt(r.pph21Monthly)}</td></tr>
+            <tr><td>BPJS Kesehatan (1%)</td><td class="num">Rp ${fmt(r.bpjs.employee.kes)}</td></tr>
+            <tr><td>JHT (2%)</td><td class="num">Rp ${fmt(r.bpjs.employee.jht)}</td></tr>
+            <tr><td>JP (1%)</td><td class="num">Rp ${fmt(r.bpjs.employee.jp)}</td></tr>
+            <tr class="total"><td>Total Potongan</td><td class="num">Rp ${fmt(r.pph21Monthly + r.totalEmployeeBPJS)}</td></tr>
+          </table>
+        </div>
+        <div class="result-card">
+          <h3>Kontribusi Perusahaan /bulan</h3>
+          <table>
+            <tr><td>BPJS Kesehatan (4%)</td><td class="num">Rp ${fmt(r.bpjs.employer.kes)}</td></tr>
+            <tr><td>JHT (3,7%)</td><td class="num">Rp ${fmt(r.bpjs.employer.jht)}</td></tr>
+            <tr><td>JP (2%)</td><td class="num">Rp ${fmt(r.bpjs.employer.jp)}</td></tr>
+            <tr><td>JKK</td><td class="num">Rp ${fmt(r.bpjs.employer.jkk)}</td></tr>
+            <tr><td>JKM (0,3%)</td><td class="num">Rp ${fmt(r.bpjs.employer.jkm)}</td></tr>
+            <tr class="total"><td>Total</td><td class="num">Rp ${fmt(r.totalEmployerBPJS)}</td></tr>
+          </table>
+        </div>
+        <div class="result-card">
+          <h3>Kalkulasi Tahunan (True-Up Desember)</h3>
+          <table>
+            <tr><td>Bruto Setahun</td><td class="num">Rp ${fmt(r.brutoSetahun)}</td></tr>
+            <tr><td>Biaya Jabatan (5%)</td><td class="num">- Rp ${fmt(r.biayaJabatan)}</td></tr>
+            <tr><td>Iuran JHT Karyawan</td><td class="num">- Rp ${fmt(r.iuranJHTSetahun)}</td></tr>
+            <tr><td>Iuran JP Karyawan</td><td class="num">- Rp ${fmt(r.iuranJPSetahun)}</td></tr>
+            <tr><td>Neto Setahun</td><td class="num">Rp ${fmt(r.netoSetahun)}</td></tr>
+            <tr><td>PTKP (${r.ptkpStatus})</td><td class="num">- Rp ${fmt(r.ptkpAmount)}</td></tr>
+            <tr><td>PKP</td><td class="num">Rp ${fmt(r.pkp)}</td></tr>
+            <tr class="total"><td>PPh 21 Setahun</td><td class="num">Rp ${fmt(r.pph21Setahun)}</td></tr>
+            <tr><td>PPh Jan-Nov (via TER)</td><td class="num">Rp ${fmt(r.pph21RegularPerBulan)} &times; 11</td></tr>
+            <tr><td>PPh Desember (selisih)</td><td class="num">Rp ${fmt(r.pph21Desember)}</td></tr>
+          </table>
+        </div>
+        <div class="result-card">
+          <h3>Rata-Rata Bulanan (Setelah True-Up)</h3>
+          <table>
+            <tr><td>PPh 21 rata-rata /bln</td><td class="num">Rp ${fmt(r.pph21RataPerBulan)}</td></tr>
+            <tr class="total"><td>THP rata-rata /bln</td><td class="num">Rp ${fmt(r.thpRataPerBulan)}</td></tr>
+          </table>
+        </div>`;
+      el.classList.add('visible');
+      $('actionsRow').style.display = 'flex';
+    }
+
+    function calculate() {
+      const gaji = parseInt($('gaji').value) || 0;
+      if (gaji <= 0) { $('results').classList.remove('visible'); return; }
+      const ptkp = $('ptkp').value;
+      const jkkGroup = parseInt($('jkk').value) || 0;
+      const thr = $('thr').checked;
+      const thrAmount = thr ? (parseInt($('thrAmount').value) || gaji) : 0;
+      const mode = document.querySelector('input[name="mode"]:checked').value;
+
+      if (mode === 'grossup') {
+        const r = grossUp(gaji, ptkp, jkkGroup);
+        $('grossupNote').textContent = `Untuk THP bersih Rp ${fmt(gaji)}/bln, gaji bruto: Rp ${fmt(r.grossNeeded)}`;
+        $('grossupNote').classList.add('visible');
+        renderResults(r, 'grossup');
+      } else {
+        $('grossupNote').textContent = '';
+        $('grossupNote').classList.remove('visible');
+        const r = simulasiTHP({ gajiBruto: gaji, ptkpStatus: ptkp, jkkGroup, jumlahTHR: thrAmount });
+        renderResults(r, 'net');
+      }
+    }
+
+    // Mode switch updates label
+    document.querySelectorAll('input[name="mode"]').forEach(r => {
+      r.addEventListener('change', () => {
+        $('gajiLabel').textContent = r.value === 'grossup'
+          ? 'Target THP Bersih Bulanan (Rp)' : 'Gaji Bruto Bulanan (Rp)';
+        calculate();
+      });
+    });
+
+    ['gaji', 'ptkp', 'jkk', 'thrAmount'].forEach(id =>
+      $(id)?.addEventListener('input', calculate));
+    $('thr')?.addEventListener('change', (e) => {
+      $('thrRow').style.display = e.target.checked ? 'flex' : 'none';
+      calculate();
+    });
+    $('copyBtn')?.addEventListener('click', () => {
+      navigator.clipboard.writeText($('results').innerText).then(() => {
+        $('copyBtn').textContent = 'Tersalin!';
+        setTimeout(() => $('copyBtn').textContent = 'Salin Hasil', 1500);
+      });
+    });
+    $('themeToggle')?.addEventListener('click', () => {
+      document.documentElement.classList.toggle('dark');
+      localStorage.setItem('theme', document.documentElement.classList.contains('dark') ? 'dark' : 'light');
+    });
+    if (localStorage.getItem('theme') === 'dark' ||
+        (!localStorage.getItem('theme') && matchMedia('(prefers-color-scheme: dark)').matches)) {
+      document.documentElement.classList.add('dark');
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HitungPajak — Kalkulator Pajak & Gaji Indonesia 2026 | Gratis, Tanpa Login</title>
+  <meta name="description" content="Kalkulator pajak dan gaji Indonesia: simulasi take-home pay, PPh 21 TER, BPJS, gross-up, PPh UMKM. 100% gratis, instan, tanpa login. Data tidak dikirim ke server.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://hitung-pajak.vercel.app/">
+  <link rel="stylesheet" href="style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "HitungPajak",
+    "url": "https://hitung-pajak.vercel.app",
+    "description": "Kalkulator pajak dan gaji Indonesia: PPh 21, BPJS, gross-up, UMKM. Gratis dan tanpa login."
+  }
+  </script>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Hitung<span>Pajak</span></h1>
+      <button class="theme-btn" id="themeToggle" aria-label="Ganti tema">Tema</button>
+    </header>
+
+    <div class="hero">
+      <h1>Kalkulator Pajak &amp; Gaji <span>Indonesia</span></h1>
+      <p>Gratis, instan, tanpa login. Data tidak dikirim ke server mana pun.</p>
+    </div>
+
+    <div class="tool-cards">
+      <a href="simulasi-thp" class="tool-card">
+        <span class="badge badge-live">Live</span>
+        <h3>Simulasi Take-Home Pay</h3>
+        <p>Hitung gaji bersih setelah PPh 21 TER, BPJS Kesehatan & Ketenagakerjaan. Termasuk gross-up dan simulasi THR/bonus.</p>
+      </a>
+
+      <div class="tool-card" style="opacity:0.6;cursor:default">
+        <span class="badge badge-soon">Segera</span>
+        <h3>Karyawan vs Freelance / UMKM</h3>
+        <p>Bandingkan take-home bersih setahun: gaji karyawan vs penghasilan freelance/UMKM (PPh Final 0,5%).</p>
+      </div>
+
+      <div class="tool-card" style="opacity:0.6;cursor:default">
+        <span class="badge badge-soon">Segera</span>
+        <h3>Kalkulator PPh Final 0,5% UMKM</h3>
+        <p>Hitung pajak UMKM dari omzet bruto. Lengkap dengan batas waktu pemakaian tarif per jenis WP.</p>
+      </div>
+    </div>
+
+    <footer>
+      <strong>Disclaimer:</strong> Hasil kalkulasi bersifat estimasi berdasarkan regulasi publik. Bukan konsultasi pajak resmi.<br>
+      100% client-side. Tanpa cookie, tanpa data pribadi.<br><br>
+      &copy; 2026 HitungPajak
+    </footer>
+  </div>
+
+  <script>
+    document.getElementById('themeToggle')?.addEventListener('click', () => {
+      document.documentElement.classList.toggle('dark');
+      localStorage.setItem('theme', document.documentElement.classList.contains('dark') ? 'dark' : 'light');
+    });
+    if (localStorage.getItem('theme') === 'dark' ||
+        (!localStorage.getItem('theme') && matchMedia('(prefers-color-scheme: dark)').matches)) {
+      document.documentElement.classList.add('dark');
+    }
+  </script>
+</body>
+</html>
